@@ -1,0 +1,65 @@
+{
+  "name": "sortir-foto",
+  "version": "1.0.2",
+  "private": true,
+  "description": "Sortir yuk — aplikasi sortir foto offline dengan dukungan controller",
+  "main": "electron/main.cjs",
+  "scripts": {
+    "dev": "vite --host 127.0.0.1",
+    "dev:desktop": "concurrently -k \"npm:dev\" \"wait-on http://127.0.0.1:5173 && electron .\"",
+    "build": "vite build",
+    "desktop": "electron .",
+    "dist:windows": "npm run build && electron-builder --win nsis",
+    "cap:add:android": "cap add android",
+    "android:sync": "npm run build && cap sync android",
+    "android:apk": "npm run android:sync && cd android && gradlew.bat assembleDebug",
+    "android:release": "npm run android:sync && cd android && gradlew.bat assembleRelease"
+  },
+  "dependencies": {
+    "@capacitor/android": "^7.4.3",
+    "@capacitor/core": "^7.4.3",
+    "react": "^19.1.1",
+    "react-dom": "^19.1.1"
+  },
+  "devDependencies": {
+    "@capacitor/cli": "^7.4.3",
+    "@vitejs/plugin-react": "^5.0.2",
+    "concurrently": "^9.2.1",
+    "electron": "^38.1.2",
+    "electron-builder": "^26.0.12",
+    "vite": "^7.1.5",
+    "wait-on": "^8.0.4"
+  },
+  "build": {
+    "appId": "id.sortirfoto.app",
+    "productName": "Sortir yuk",
+    "directories": {
+      "output": "release"
+    },
+    "files": [
+      "dist/**/*",
+      "electron/**/*",
+      "package.json"
+    ],
+    "extraResources": [
+      {
+        "from": "installer-deps/DS4Windows",
+        "to": "controller/DS4Windows"
+      },
+      {
+        "from": "installer-deps/ViGEmBus_1.22.0_x64_x86_arm64.exe",
+        "to": "controller/ViGEmBus_1.22.0_x64_x86_arm64.exe"
+      }
+    ],
+    "win": {
+      "icon": "assets/icons/sortir-foto.ico",
+      "target": "nsis"
+    },
+    "nsis": {
+      "oneClick": false,
+      "allowToChangeInstallationDirectory": true,
+      "createDesktopShortcut": true,
+      "include": "build/installer.nsh"
+    }
+  }
+}
